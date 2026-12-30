@@ -16,6 +16,7 @@ jobs:
           - wss://broker.emqx.io:8084/mqtt
           - wss://broker.hivemq.com:8884/mqtt
           - wss://test.mosquitto.org:8081/mqtt
+          - https://batanmelih34-ctrl.github.io/claude/
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
