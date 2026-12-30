@@ -1,0 +1,25 @@
+name: Online oda testi
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  online:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        broker:
+          - wss://broker.emqx.io:8084/mqtt
+          - wss://broker.hivemq.com:8884/mqtt
+          - wss://test.mosquitto.org:8081/mqtt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: node test/online.js ${{ matrix.broker }}
