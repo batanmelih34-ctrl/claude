@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Fiat Linea sürüş testi</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#a9c3d6;font:500 14px/1.35 system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}canvas{display:block}
+.p{position:fixed;text-shadow:0 1px 3px #0009}#ust{left:16px;top:14px}#ust b{font-size:17px}#hizk{right:18px;top:10px;text-align:right}#hiz{font-size:42px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+button{font:inherit;color:#fff;background:#15181ccc;border:1px solid #ffffff30;border-radius:10px;min-width:60px;height:56px;padding:0 14px;touch-action:none}button:active{background:#85070f}
+#sol,#sag{bottom:calc(18px + env(safe-area-inset-bottom));display:flex;gap:10px}#sol{left:16px}#sag{right:16px}#sec{left:16px;top:66px;display:flex;gap:8px}#sec button{height:38px}#yuk{inset:0;display:grid;place-items:center;font-size:18px}
+#tus{display:none}@media(hover:hover) and (pointer:fine){#sol,#sag{display:none}#tus{display:block;left:16px;bottom:14px}}</style></head><body>
+<div id="yuk" class="p">Yükleniyor…</div><div id="ust" class="p"><b>Fiat Linea</b><div id="bilgi"></div></div><div id="hizk" class="p"><div id="hiz">0</div>km/sa</div>
+<div id="sec" class="p"><button id="renk">Renk</button><button id="far">Far</button></div>
+<div id="sol" class="p"><button data-t="sol" aria-label="Sola dön">◀</button><button data-t="sag" aria-label="Sağa dön">▶</button></div><div id="sag" class="p"><button data-t="g">Geri</button><button data-t="f">Fren</button><button data-t="i">Gaz</button></div>
+<div id="tus" class="p">W A S D / ok tuşları: sür · Boşluk: fren · R: renk · L: far · Fareyle sürükle: kamera</div>
+<script>
+function hataGoster(m){var y=document.getElementById('yuk');if(!y){y=document.createElement('div');y.id='yuk';y.className='p';document.body.append(y)}y.style.cssText='background:#15181cee;padding:24px;text-align:center;z-index:9;user-select:text;-webkit-user-select:text';
+y.textContent=/webgl/i.test(m)?'Bu görüntüleyicide 3D (WebGL) kapalı. Dosyayı indirip Chrome veya Safari ile aç.':'Hata: '+m}
+addEventListener('error',function(e){hataGoster(e.message||'bilinmiyor')});addEventListener('unhandledrejection',function(e){hataGoster((e.reason&&e.reason.message)||String(e.reason))});
+</script><!--JS--></body></html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<meta charset="utf-8">
+<title>Linea örneği</title>
+<style>body{margin:0;overflow:hidden}</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { loadLinea } from './linea.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.append(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9fb4c2);
+// Boya ve krom için ortam yansıması şart; yoksa araba mat ve koyu görünür.
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.03).texture;
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 300);
+camera.position.set(4, 2, 6);
+camera.lookAt(0, 0.6, 0);
+
+const fabrika = await loadLinea('./');
+const araba = fabrika.create({ renk: 0x0d2f6b });
+scene.add(araba.object);
+
+let son = performance.now();
+renderer.setAnimationLoop((t) => {
+  const dt = (t - son) / 1000;
+  son = t;
+  araba.update(dt, camera, { hiz: 5, direksiyon: Math.sin(t / 800) * 0.4 });
+  renderer.render(scene, camera);
+});
+window.hazir = true;
+</script>
+</html>

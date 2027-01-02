@@ -1,0 +1,6 @@
+import {NodeIO} from '@gltf-transform/core'; import {ALL_EXTENSIONS} from '@gltf-transform/extensions'; import {dedup,prune,weld,quantize} from '@gltf-transform/functions'; import fs from 'fs';
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS); fs.mkdirSync('out',{recursive:true});
+for(const l of [0,1,2]){ const d=await io.read(`../ham${l}.glb`); await d.transform(dedup({propertyTypes:['Accessor','Mesh','Texture']}),weld(),quantize({quantizePosition:14,quantizeNormal:10,quantizeTexcoord:14}),prune({keepLeaves:true,keepAttributes:false}));
+ for(const t of d.getRoot().listTextures()) t.setImage(fs.readFileSync('../'+(/mr/.test(t.getName())?'mr':'renk')+'.png'));
+ const n=`linea-mobil${l?'-lod'+l:''}.glb`; await io.write('out/'+n,d); const r=d.getRoot(); let t=0,c=0; for(const q of r.listNodes()){const m=q.getMesh(); if(m) for(const p of m.listPrimitives()){t+=p.getIndices().getCount()/3;c++}}
+ console.log(n,(fs.statSync('out/'+n).size/1024|0)+'KB','ucgen',t,'cizim',c,'malz',r.listMaterials().map(m=>m.getName()+':'+m.getAlphaMode()+(m.getDoubleSided()?':2y':'')).join(' '),'doku',r.listTextures().map(t=>t.getName()+t.getSize()).join(' '),r.listExtensionsUsed().map(e=>e.extensionName).join()); }
